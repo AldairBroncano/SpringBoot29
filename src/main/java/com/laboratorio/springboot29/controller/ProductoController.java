@@ -19,13 +19,12 @@ public class ProductoController {
     private final ProductoService productoService;
 
     @GetMapping("/{id}")
-public ResponseEntity<ProductoResponse> getById(@PathVariable Integer id){
-return productoService.findById(id)
-        .map(ResponseEntity::ok)
-        .orElse(ResponseEntity.notFound().build());
-}
+    public ResponseEntity<ProductoResponse> getById(@PathVariable Integer id) {
+        return ResponseEntity.ok(productoService.findById(id));
+    }
 
-@GetMapping
+
+    @GetMapping
 public ResponseEntity<List<ProductoResponse>>getAll(){
         return ResponseEntity.ok(productoService.findAll());
 }

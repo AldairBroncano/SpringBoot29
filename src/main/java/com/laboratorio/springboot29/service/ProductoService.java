@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface ProductoService {
 
-    Optional<ProductoResponse> findById(Integer codigo);
+    ProductoResponse findById(Integer codigo);
     List<ProductoResponse> findAll();
     void save(ProductoRequest request);
     boolean update(Integer codigo, ProductoRequest request);

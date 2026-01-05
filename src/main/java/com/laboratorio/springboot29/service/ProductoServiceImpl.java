@@ -2,8 +2,10 @@ package com.laboratorio.springboot29.service;
 
 import com.laboratorio.springboot29.dto.ProductoRequest;
 import com.laboratorio.springboot29.dto.ProductoResponse;
+import com.laboratorio.springboot29.exception.ResourceNotFoundException;
 import com.laboratorio.springboot29.model.Producto;
 import com.laboratorio.springboot29.repository.ProductoRepository;
+import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,13 +23,18 @@ public class ProductoServiceImpl implements ProductoService{
 
 
     @Override
-    public Optional<ProductoResponse> findById(Integer codigo) {
-        return productoRepository.findById(codigo)
-                .map(producto -> new ProductoResponse(
+    public ProductoResponse findById(Integer codigo) {
+
+        Producto producto = productoRepository.findById(codigo)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Producto no encontrado con id: " + codigo
+                ) );
+
+        return new ProductoResponse(
                    producto.getCodigo(),
                         producto.getNombre(),
                         producto.getPrecio()
-                ));
+                );
     }
 
 
