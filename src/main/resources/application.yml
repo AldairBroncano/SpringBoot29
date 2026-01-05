@@ -1,0 +1,14 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: springboot29
+  datasource:
+    url: jdbc:mysql://localhost:3306/laboratorio?serverTimezone=UTC
+    username: root
+    password: sql
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
